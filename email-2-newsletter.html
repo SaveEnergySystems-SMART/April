@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email 2: April Intelligence Brief — Save Energy Systems</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --ses-navy: #0d1b3e;
+      --ses-blue: #0057ff;
+      --ses-green: #00b86b;
+      --ses-muted: #667085;
+      --ses-border: #dbe4f0;
+    }
+    body { font-family: 'Inter', Arial, sans-serif; background: #f4f6fa; color: #243044; margin: 0; }
+
+    .preview-bar {
+      background: #fff8e1;
+      border-bottom: 2px solid #fbbf24;
+      padding: 10px 20px;
+      font-size: 13px;
+      color: #92400e;
+      text-align: center;
+    }
+
+    .email-chrome {
+      max-width: 640px;
+      margin: 24px auto;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(16,24,40,.10);
+    }
+
+    .preheader {
+      background: #0a1530;
+      color: #8baddc;
+      font-size: 12px;
+      text-align: center;
+      padding: 10px 16px;
+    }
+
+    /* HEADER */
+    .email-header {
+      background: linear-gradient(135deg, var(--ses-navy) 0%, #133580 100%);
+      padding: 32px 36px 28px;
+      text-align: center;
+    }
+    .email-logo { font-size: 18px; font-weight: 800; color: #fff; letter-spacing: .8px; margin-bottom: 6px; }
+    .email-logo span { color: #79b8ff; }
+    .issue-label {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #c8dcf8;
+      margin-bottom: 18px;
+    }
+    .email-tagline { font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: #79b8ff; font-weight: 700; margin-bottom: 6px; }
+    .email-tagline-main { font-size: 24px; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 0; }
+
+    /* HERO BOX */
+    .hero-box {
+      background: linear-gradient(135deg, #102652, #1c4fc8);
+      margin: 0;
+      padding: 28px 36px;
+    }
+    .hero-box h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .hero-box p { color: #c8dcf8; font-size: 15px; margin-bottom: 14px; }
+    .hero-stat {
+      background: rgba(255,255,255,.08);
+      border-left: 4px solid #79b8ff;
+      padding: 12px 16px;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* BODY */
+    .email-body { padding: 32px 36px; }
+    @media (max-width: 520px) { .email-body { padding: 20px 18px; } .hero-box { padding: 24px 20px; } }
+
+    p { font-size: 15px; line-height: 1.65; color: #344054; margin-bottom: 16px; }
+
+    /* MINI STATS */
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+    @media (max-width: 440px) { .mini-stats { grid-template-columns: 1fr; } }
+    .mini-stat {
+      background: #f7faff;
+      border: 1px solid var(--ses-border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .mini-stat .num { font-size: 26px; font-weight: 800; color: var(--ses-blue); line-height: 1; margin-bottom: 4px; }
+    .mini-stat .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .7px; color: var(--ses-muted); font-weight: 700; }
+
+    /* CTA LINKS */
+    .cta-cards { display: grid; gap: 10px; margin: 20px 0; }
+    .cta-card {
+      display: block;
+      text-decoration: none;
+      background: #f8fbff;
+      border: 1px solid var(--ses-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: var(--ses-navy);
+      transition: border-color .15s;
+    }
+    .cta-card:hover { border-color: var(--ses-blue); color: var(--ses-navy); }
+    .cta-card strong { display: block; font-weight: 700; font-size: 14px; margin-bottom: 3px; }
+    .cta-card span { font-size: 13px; color: var(--ses-muted); }
+    .cta-card .arrow { float: right; color: var(--ses-blue); margin-top: 2px; }
+
+    /* BUTTONS */
+    .btn-primary-ses {
+      display: block;
+      text-align: center;
+      background: var(--ses-blue);
+      color: #fff !important;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      margin: 22px 0 10px;
+    }
+    .btn-secondary-ses {
+      display: block;
+      text-align: center;
+      background: #eef4ff;
+      color: var(--ses-blue) !important;
+      border: 1px solid #cfe0ff;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    /* SIGNATURE */
+    .sig { border-top: 1px solid var(--ses-border); padding-top: 20px; margin-top: 10px; }
+
+    /* FOOTER */
+    .email-footer {
+      border-top: 1px solid var(--ses-border);
+      padding: 18px 36px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--ses-muted);
+      background: #f8fbff;
+    }
+    .email-footer a { color: var(--ses-blue); text-decoration: none; }
+
+    .mc-note {
+      background: #fffbeb;
+      border: 1px dashed #d97706;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 12px;
+      color: #92400e;
+      margin-top: 16px;
+    }
+    .mc-note code { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-size: 11px; }
+  </style>
+</head>
+<body>
+
+  <!-- REMOVE THIS BAR BEFORE MAILCHIMP -->
+  <div class="preview-bar">
+    <strong>⚠️ PRESENTATION PREVIEW ONLY</strong> — Remove this bar and Mailchimp notes before uploading. This is the April newsletter delivered as Email 2.
+  </div>
+
+  <!-- SUBJECT LINE OPTIONS -->
+  <div class="container" style="max-width:640px; margin:0 auto; padding:16px 20px 0;">
+    <div style="background:#fff; border:1px solid #dbe4f0; border-radius:12px; padding:16px 20px; font-size:13px; margin-bottom:8px;">
+      <strong style="color:#0d1b3e;">Subject Line A (Facility Directors):</strong><br>
+      <em>"Your spring HVAC checklist just got a lot shorter"</em>
+    </div>
+    <div style="background:#fff; border:1px solid #dbe4f0; border-radius:12px; padding:16px 20px; font-size:13px; margin-bottom:24px;">
+      <strong style="color:#0d1b3e;">Subject Line B (CFOs):</strong><br>
+      <em>"The math that ends surprise summer breakdowns"</em><br>
+      <div style="margin-top:6px; color:#667085;"><strong>Preview text (both):</strong> "83% of summer HVAC failures develop over 60 days. Here's what a spring inspection misses."</div>
+    </div>
+  </div>
+
+  <!-- EMAIL -->
+  <div class="email-chrome">
+
+    <div class="preheader">
+      83% of summer HVAC failures develop over 60 days. Here's what a spring inspection misses.
+    </div>
+
+    <div class="email-header">
+      <div class="email-logo">SAVE ENERGY <span>SYSTEMS</span></div>
+      <div class="issue-badge mt-2" style="display:inline-block; border:1px solid rgba(255,255,255,.18); border-radius:999px; padding:4px 14px; font-size:11px; letter-spacing:1.2px; color:#c8dcf8; text-transform:uppercase;">
+        April 2026 · Executive Intelligence Brief
+      </div>
+      <div class="mt-3">
+        <div class="email-tagline">AI-driven energy and facility management systems.</div>
+        <div class="email-tagline-main">Same budget. Smarter spend.<br>Predictable results.</div>
+      </div>
+    </div>
+
+    <div class="hero-box">
+      <h2>Your spring HVAC checklist may be giving you false confidence.</h2>
+      <p>Inspections capture a moment. Risk develops over time. The result is a familiar pattern — everything looks fine in April, then one hot day exposes the cost of waiting.</p>
+      <div class="hero-stat">
+        <i class="fas fa-chart-line me-2"></i>
+        83% of summer HVAC failures develop 60+ days before the breakdown — and do not show up in a scheduled inspection.
+      </div>
+    </div>
+
+    <div class="email-body">
+
+      <p>Hi *|FNAME|*,</p>
+
+      <p>For facility and finance leaders, this is not just a maintenance issue. It is an <strong>operating risk issue</strong>, a <strong>budget predictability issue</strong>, and a <strong>tenant experience issue</strong>.</p>
+
+      <p>This month's Intelligence Brief covers what traditional spring inspections miss, what changes when monitoring becomes continuous, and what the 2026 HFC refrigerant phase-down means for your equipment risk picture.</p>
+
+      <p><strong>The three numbers that matter:</strong></p>
+
+      <div class="mini-stats">
+        <div class="mini-stat">
+          <div class="num">30%</div>
+          <div class="lbl">Energy savings potential</div>
+        </div>
+        <div class="mini-stat">
+          <div class="num">40%</div>
+          <div class="lbl">Fewer emergency calls</div>
+        </div>
+        <div class="mini-stat">
+          <div class="num">$0</div>
+          <div class="lbl">New CAPEX required</div>
+        </div>
+      </div>
+
+      <p>SmartPM Plus replaces reactive spring maintenance with continuous AI-driven monitoring — using your existing PM budget, with no upfront cost and no rip-and-replace.</p>
+
+      <p><strong>Jump to the section most relevant to you:</strong></p>
+
+      <div class="cta-cards">
+        <a class="cta-card" href="landing-page.html#timeline" target="_blank" rel="noopener">
+          <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+          <strong>See the real-world failure timeline</strong>
+          <span>$340 proactive repair vs. $14,200 emergency — the same equipment, the same building.</span>
+        </a>
+        <a class="cta-card" href="landing-page.html#roi" target="_blank" rel="noopener">
+          <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+          <strong>Review the ROI breakdown</strong>
+          <span>Why the maintenance line item looks different when data drives decisions — for CFOs.</span>
+        </a>
+        <a class="cta-card" href="landing-page.html#compliance" target="_blank" rel="noopener">
+          <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+          <strong>Understand 2026 refrigerant risk</strong>
+          <span>The EPA AIM Act phase-down and what it means for buildings with older RTUs this summer.</span>
+        </a>
+      </div>
+
+      <p><strong>The takeaway:</strong> The smarter move is not adding more maintenance activity. It is gaining better visibility between visits — so the budget you already have works harder.</p>
+
+      <a class="btn-primary-ses" href="landing-page.html" target="_blank" rel="noopener">
+        <i class="fas fa-file-lines me-2"></i>Read the Full April Intelligence Brief
+      </a>
+      <a class="btn-secondary-ses" href="landing-page.html#roi" target="_blank" rel="noopener">
+        <i class="fas fa-calculator me-2"></i>Go Straight to the ROI Section
+      </a>
+
+      <div class="sig">
+        <p style="margin-bottom:4px;"><strong style="color:#0d1b3e;">Save Energy Systems Team</strong></p>
+        <p style="color:#667085; font-size:14px; margin:0;">(617) 564-4800 · <a href="mailto:sales@saveenergysystems.com" style="color:#0057ff;">sales@saveenergysystems.com</a></p>
+        <p style="font-size:13px; color:#667085; margin-top:8px;">Questions? Reply to this email — we read every response.</p>
+      </div>
+
+    </div>
+
+    <div class="email-footer">
+      <p class="mb-1"><strong>Save Energy Systems</strong> · AI-driven predictive HVAC maintenance and energy optimization</p>
+      <p class="mb-1">
+        <a href="https://saveenergysystems.com" target="_blank" rel="noopener">Website</a> ·
+        <a href="https://saveenergysystems.com/contact/" target="_blank" rel="noopener">Free Assessment</a> ·
+        <a href="https://saveenergysystems.com/solutions/hvac-savings/" target="_blank" rel="noopener">SmartPM Plus</a>
+      </p>
+      <p class="mb-0" style="font-size:11px;">
+        You received this because you attended *|TRADE_SHOW|* or subscribed to the Save Energy Systems Intelligence Brief.
+        <a href="*|UNSUB|*">Unsubscribe</a> · <a href="*|UPDATE_PROFILE|*">Update Preferences</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- MAILCHIMP NOTES -->
+  <div class="container" style="max-width:640px; margin:0 auto; padding:16px 20px 40px;">
+    <div class="mc-note">
+      <strong>Mailchimp Setup Notes (remove before upload):</strong><br>
+      • <code>*|FNAME|*</code> → Contact first name<br>
+      • <code>*|TRADE_SHOW|*</code> → Custom field: "NFMT 2026" or "New York Build 2026"<br>
+      • <strong>Update all links:</strong> Replace <code>landing-page.html</code> with your published GitHub Pages URL after deployment, e.g. <code>https://save-energy-systems.github.io/newsletter/landing-page.html</code><br>
+      • <strong>Send timing:</strong> Tuesday April 7, 2026 · 7:30–9:00 AM local time<br>
+      • <strong>A/B test:</strong> Subject A to Facility Directors · Subject B to CFOs (50/50 split)<br>
+      • Remove Mailchimp notes box before uploading HTML to Mailchimp
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

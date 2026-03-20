@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Save Energy Systems — April 2026 Campaign Hub</title>
+  <meta name="description" content="Save Energy Systems April 2026 newsletter campaign — all components for CFO and Facility Director outreach from NFMT and NY Build trade show lists." />
+  <meta name="robots" content="noindex, nofollow" /><!-- Hub page, not for public search indexing -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --ses-navy: #0d1b3e;
+      --ses-blue: #0057ff;
+      --ses-green: #00b86b;
+      --ses-orange: #ff6b35;
+      --ses-muted: #667085;
+      --ses-border: #dbe4f0;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', Arial, sans-serif; background: #f4f6fa; color: #243044; margin: 0; }
+
+    /* HERO */
+    .hub-hero {
+      background: linear-gradient(135deg, var(--ses-navy) 0%, #133580 100%);
+      padding: 48px 24px 40px;
+      text-align: center;
+      color: #fff;
+    }
+    .hub-hero .kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: #79b8ff;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hub-hero h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+    .hub-hero .deck { font-size: 16px; color: #c8dcf8; max-width: 600px; margin: 0 auto 24px; }
+
+    /* FLOW DIAGRAM */
+    .flow-section {
+      background: #fff;
+      border-bottom: 1px solid var(--ses-border);
+      padding: 32px 24px;
+    }
+    .flow-wrap { max-width: 900px; margin: 0 auto; }
+    .flow-h { font-size: 18px; font-weight: 800; color: var(--ses-navy); text-align: center; margin-bottom: 24px; }
+    .flow-nodes {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .flow-node {
+      background: var(--ses-navy);
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      min-width: 120px;
+    }
+    .flow-node.blue { background: var(--ses-blue); }
+    .flow-node.green { background: var(--ses-green); }
+    .flow-node.orange { background: var(--ses-orange); }
+    .flow-arrow { color: var(--ses-muted); font-size: 18px; }
+    @media (max-width: 560px) {
+      .flow-nodes { flex-direction: column; }
+      .flow-arrow { transform: rotate(90deg); }
+    }
+
+    /* COMPONENT CARDS */
+    .components-section { padding: 40px 24px 60px; }
+    .components-wrap { max-width: 1060px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      color: var(--ses-muted);
+      margin-bottom: 16px;
+      margin-top: 32px;
+    }
+
+    .comp-card {
+      background: #fff;
+      border: 1px solid var(--ses-border);
+      border-radius: 16px;
+      padding: 24px;
+      height: 100%;
+      transition: box-shadow .15s;
+    }
+    .comp-card:hover { box-shadow: 0 8px 28px rgba(16,24,40,.09); }
+
+    .comp-number {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--ses-blue);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+    .comp-number.green { background: var(--ses-green); }
+    .comp-number.orange { background: var(--ses-orange); }
+    .comp-number.purple { background: #7c3aed; }
+
+    .comp-tag {
+      display: inline-block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      font-weight: 700;
+      color: var(--ses-blue);
+      background: #eef4ff;
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    .comp-tag.green { color: var(--ses-green); background: #f0fdf7; }
+    .comp-tag.orange { color: var(--ses-orange); background: #fff5f0; }
+    .comp-tag.purple { color: #7c3aed; background: #f5f3ff; }
+
+    .comp-card h3 { font-size: 17px; font-weight: 700; color: var(--ses-navy); margin-bottom: 8px; }
+    .comp-card p { font-size: 14px; color: var(--ses-muted); line-height: 1.55; margin-bottom: 14px; }
+
+    .comp-meta { font-size: 12px; color: var(--ses-muted); margin-bottom: 14px; }
+    .comp-meta span { display: inline-block; margin-right: 12px; }
+
+    .comp-btn {
+      display: inline-block;
+      background: var(--ses-blue);
+      color: #fff !important;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      transition: opacity .15s;
+    }
+    .comp-btn:hover { opacity: .88; }
+    .comp-btn.ghost {
+      background: #eef4ff;
+      color: var(--ses-blue) !important;
+      border: 1px solid #c8dcff;
+    }
+
+    /* CHECKLIST SECTION */
+    .checklist-section {
+      background: var(--ses-navy);
+      padding: 40px 24px 48px;
+      color: #fff;
+    }
+    .checklist-wrap { max-width: 820px; margin: 0 auto; }
+    .checklist-wrap h2 { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+    .checklist-wrap .sub { color: #9bbde8; font-size: 14px; margin-bottom: 28px; }
+
+    .checklist-group { margin-bottom: 24px; }
+    .checklist-group h4 { font-size: 14px; font-weight: 700; color: #79b8ff; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 10px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      font-size: 14px;
+      color: #d0dff4;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item .chk {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255,255,255,.3);
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* WARNING CALLOUT */
+    .warning-box {
+      background: #fff8e1;
+      border: 1px solid #f59e0b;
+      border-left: 5px solid var(--ses-orange);
+      border-radius: 12px;
+      padding: 18px 20px;
+      color: #7c2d12;
+      font-size: 14px;
+      margin: 24px 0;
+    }
+    .warning-box strong { display: block; margin-bottom: 4px; color: #92400e; font-size: 15px; }
+
+    /* FOOTER */
+    .hub-footer {
+      background: #0a1530;
+      color: #5a7aaa;
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+    }
+    .hub-footer a { color: #79b8ff; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hub-hero">
+    <div class="kicker">Save Energy Systems · April 2026 Campaign</div>
+    <h1>April 2026 Campaign Hub</h1>
+    <p class="deck">All campaign components for CFO and Facility Director outreach using NFMT and NY Build trade show lists. Click any component below to preview it.</p>
+    <div class="d-flex flex-wrap gap-3 justify-content-center mt-3">
+      <a href="landing-page.html" class="btn btn-light fw-bold px-4" style="border-radius:10px; font-size:14px;">
+        <i class="fas fa-file-lines me-2"></i>View Landing Page Blog
+      </a>
+      <a href="https://saveenergysystems.com" target="_blank" rel="noopener" class="btn fw-bold px-4" style="border-radius:10px; font-size:14px; background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.2);">
+        <i class="fas fa-globe me-2"></i>saveenergysystems.com
+      </a>
+    </div>
+  </div>
+
+  <!-- CAMPAIGN FLOW -->
+  <div class="flow-section">
+    <div class="flow-wrap">
+      <div class="flow-h">How the Campaign Connects</div>
+      <div class="flow-nodes">
+        <div class="flow-node">Trade Show Lists<br><small style="font-weight:400; font-size:11px;">NFMT + NY Build</small></div>
+        <span class="flow-arrow"><i class="fas fa-arrow-right"></i></span>
+        <div class="flow-node blue">Email 1<br><small style="font-weight:400; font-size:11px;">Thank You (Day 1-2)</small></div>
+        <span class="flow-arrow"><i class="fas fa-arrow-right"></i></span>
+        <div class="flow-node blue">Email 2<br><small style="font-weight:400; font-size:11px;">April Brief (Apr 7)</small></div>
+        <span class="flow-arrow"><i class="fas fa-arrow-right"></i></span>
+        <div class="flow-node green">Landing Page<br><small style="font-weight:400; font-size:11px;">Blog + SEO</small></div>
+        <span class="flow-arrow"><i class="fas fa-arrow-right"></i></span>
+        <div class="flow-node orange">LinkedIn<br><small style="font-weight:400; font-size:11px;">3 Posts</small></div>
+      </div>
+      <p class="text-center mt-3" style="font-size:13px; color:var(--ses-muted);">
+        Emails drive directly to the landing page. LinkedIn posts amplify reach and also link to the landing page — each post to a different anchor section based on audience.
+      </p>
+    </div>
+  </div>
+
+  <!-- WARNING BOX -->
+  <div class="container" style="max-width:900px; padding-top:24px;">
+    <div class="warning-box">
+      <strong><i class="fas fa-triangle-exclamation me-2"></i>Before You Publish — Important</strong>
+      All links currently use relative paths (e.g. <code>landing-page.html</code>). After deploying to GitHub Pages, update every link in the emails and LinkedIn posts to the live URL: <strong>https://save-energy-systems.github.io/newsletter/landing-page.html</strong>
+    </div>
+  </div>
+
+  <!-- COMPONENTS -->
+  <div class="components-section">
+    <div class="components-wrap">
+
+      <div class="section-label"><i class="fas fa-envelope me-2"></i>Email Sequence</div>
+      <div class="row g-3 mb-2">
+        <div class="col-md-6">
+          <div class="comp-card">
+            <div class="d-flex gap-3 align-items-start">
+              <div class="comp-number">1</div>
+              <div class="flex-grow-1">
+                <div class="comp-tag">Email 1 · Day 1-2</div>
+                <h3>Trade Show Thank You</h3>
+                <p>Short, personal follow-up. Delivers the Manhattan case study that was mentioned at the booth. No pitch. No newsletter push. Just genuine follow-through.</p>
+                <div class="comp-meta">
+                  <span><i class="fas fa-user me-1"></i>Both audiences</span>
+                  <span><i class="fas fa-clock me-1"></i>24-48 hrs after show</span>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                  <a href="email-1-thankyou.html" class="comp-btn"><i class="fas fa-eye me-1"></i>Preview Email 1</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="comp-card">
+            <div class="d-flex gap-3 align-items-start">
+              <div class="comp-number">2</div>
+              <div class="flex-grow-1">
+                <div class="comp-tag">Email 2 · April 7</div>
+                <h3>April Intelligence Brief Delivery</h3>
+                <p>Delivers the April newsletter. Disruptive subject line, anchor-link CTAs for CFOs and Facility Directors, clean Bootstrap layout. This is the email your trade show contacts will remember.</p>
+                <div class="comp-meta">
+                  <span><i class="fas fa-user me-1"></i>Segmented by role</span>
+                  <span><i class="fas fa-calendar me-1"></i>April 7, 7:30–9 AM</span>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                  <a href="email-2-newsletter.html" class="comp-btn"><i class="fas fa-eye me-1"></i>Preview Email 2</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label mt-4"><i class="fas fa-file-alt me-2"></i>Landing Page Blog (SEO + AEO Optimized)</div>
+      <div class="row g-3 mb-2">
+        <div class="col-12">
+          <div class="comp-card" style="border-left: 5px solid var(--ses-green);">
+            <div class="d-flex gap-3 align-items-start flex-wrap">
+              <div class="comp-number green"><i class="fas fa-search"></i></div>
+              <div class="flex-grow-1">
+                <div class="comp-tag green">SEO + AEO · Landing Page</div>
+                <h3>Your Spring HVAC Inspection Is Done. Here's What It Didn't Catch.</h3>
+                <p>2,200-word article built for Google ranking and AI answer engines. All SEO/AEO elements are <strong>embedded directly in the HTML code</strong> — not just documented elsewhere.</p>
+                <div class="row g-2 mb-3">
+                  <div class="col-6 col-md-3">
+                    <div style="background:#f0fdf7; border-radius:8px; padding:10px; text-align:center;">
+                      <div style="font-size:18px; font-weight:800; color:var(--ses-green);">12</div>
+                      <div style="font-size:11px; color:var(--ses-muted); font-weight:700;">External Authority Links</div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div style="background:#f0fdf7; border-radius:8px; padding:10px; text-align:center;">
+                      <div style="font-size:18px; font-weight:800; color:var(--ses-green);">10</div>
+                      <div style="font-size:11px; color:var(--ses-muted); font-weight:700;">Internal SES Links</div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div style="background:#f0fdf7; border-radius:8px; padding:10px; text-align:center;">
+                      <div style="font-size:18px; font-weight:800; color:var(--ses-green);">5</div>
+                      <div style="font-size:11px; color:var(--ses-muted); font-weight:700;">Schema Types (JSON-LD)</div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div style="background:#f0fdf7; border-radius:8px; padding:10px; text-align:center;">
+                      <div style="font-size:18px; font-weight:800; color:var(--ses-green);">5</div>
+                      <div style="font-size:11px; color:var(--ses-muted); font-weight:700;">Primary Keywords</div>
+                    </div>
+                  </div>
+                </div>
+                <p style="font-size:13px; color:var(--ses-muted); margin-bottom:14px;">
+                  <strong>External links include:</strong> EPA AIM Act, DOE, Energy Star, ASHRAE, IFMA, IBM Predictive Maintenance, Deloitte, FacilitiesNet, Buildings.com, Facilities Dive, Facility Executive, ACEEE.<br>
+                  <strong>Internal links include:</strong> saveenergysystems.com homepage, SmartPM Plus, LL97 Compliance, Technology, Contact, Resources, Blog, SES PRO Kit.
+                </p>
+                <div class="d-flex gap-2 flex-wrap">
+                  <a href="landing-page.html" class="comp-btn"><i class="fas fa-eye me-1"></i>View Full Article</a>
+                  <a href="landing-page.html#timeline" class="comp-btn ghost"><i class="fas fa-arrow-right me-1"></i>#timeline</a>
+                  <a href="landing-page.html#roi" class="comp-btn ghost"><i class="fas fa-arrow-right me-1"></i>#roi</a>
+                  <a href="landing-page.html#compliance" class="comp-btn ghost"><i class="fas fa-arrow-right me-1"></i>#compliance</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label mt-4"><i class="fab fa-linkedin me-2"></i>LinkedIn Campaign</div>
+      <div class="row g-3 mb-2">
+        <div class="col-12">
+          <div class="comp-card" style="border-left:5px solid var(--ses-orange);">
+            <div class="d-flex gap-3 align-items-start">
+              <div class="comp-number orange"><i class="fab fa-linkedin-in"></i></div>
+              <div class="flex-grow-1">
+                <div class="comp-tag orange">LinkedIn · 3 Posts · Apr 7-14</div>
+                <h3>3 Clickable LinkedIn Post Mockups</h3>
+                <p>Each post is written for a specific audience, links to a different anchor section, and includes a realistic clickable preview card. Psychology notes explain what makes each post work.</p>
+                <div class="row g-2 mb-3">
+                  <div class="col-md-4">
+                    <div style="background:#fff5f0; border-radius:8px; padding:10px; font-size:13px;">
+                      <strong style="color:var(--ses-orange);">Post 1 · Apr 7</strong><br>
+                      <span style="color:var(--ses-muted);">Facility Directors → #timeline</span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div style="background:#f0fdf7; border-radius:8px; padding:10px; font-size:13px;">
+                      <strong style="color:var(--ses-green);">Post 2 · Apr 10</strong><br>
+                      <span style="color:var(--ses-muted);">CFOs → #roi</span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div style="background:#f5f3ff; border-radius:8px; padding:10px; font-size:13px;">
+                      <strong style="color:#7c3aed;">Post 3 · Apr 14</strong><br>
+                      <span style="color:var(--ses-muted);">Compliance → #compliance</span>
+                    </div>
+                  </div>
+                </div>
+                <a href="linkedin-posts.html" class="comp-btn" style="background:var(--ses-orange);"><i class="fab fa-linkedin me-1"></i>View LinkedIn Posts</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PRE-LAUNCH CHECKLIST -->
+  <div class="checklist-section">
+    <div class="checklist-wrap">
+      <h2>Pre-Launch Checklist</h2>
+      <p class="sub">Complete these steps before sending anything. Steps marked with a ★ require your developer/designer to confirm in writing.</p>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="checklist-group">
+            <h4>Step 1 — Developer (★ Required)</h4>
+            <div class="check-item"><div class="chk"></div><span>★ Blog post published at saveenergysystems.com/blog/spring-hvac-inspection-done</span></div>
+            <div class="check-item"><div class="chk"></div><span>★ All 12 external links verified working in published version</span></div>
+            <div class="check-item"><div class="chk"></div><span>★ All 10 internal links verified working</span></div>
+            <div class="check-item"><div class="chk"></div><span>★ Schema markup confirmed in page source (&lt;script type="application/ld+json"&gt;)</span></div>
+            <div class="check-item"><div class="chk"></div><span>★ Page submitted to Google Search Console</span></div>
+          </div>
+          <div class="checklist-group">
+            <h4>Step 2 — GitHub Pages</h4>
+            <div class="check-item"><div class="chk"></div><span>All 5 files committed to repo: landing-page.html, email-1-thankyou.html, email-2-newsletter.html, linkedin-posts.html, index.html</span></div>
+            <div class="check-item"><div class="chk"></div><span>GitHub Pages enabled on main branch</span></div>
+            <div class="check-item"><div class="chk"></div><span>Live URL confirmed: https://save-energy-systems.github.io/newsletter/</span></div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="checklist-group">
+            <h4>Step 3 — Mailchimp</h4>
+            <div class="check-item"><div class="chk"></div><span>NFMT contacts imported as separate segment</span></div>
+            <div class="check-item"><div class="chk"></div><span>NY Build contacts imported as separate segment</span></div>
+            <div class="check-item"><div class="chk"></div><span>Custom merge field TRADE_SHOW created</span></div>
+            <div class="check-item"><div class="chk"></div><span>All landing-page.html links updated to live GitHub Pages URL</span></div>
+            <div class="check-item"><div class="chk"></div><span>Preview bars and Mailchimp notes removed from email HTML before upload</span></div>
+            <div class="check-item"><div class="chk"></div><span>Test email sent to yourself — rendered correctly on mobile</span></div>
+          </div>
+          <div class="checklist-group">
+            <h4>Step 4 — LinkedIn</h4>
+            <div class="check-item"><div class="chk"></div><span>Preview card links updated to live URL with anchors</span></div>
+            <div class="check-item"><div class="chk"></div><span>Post 1 scheduled: Apr 7, 8:00 AM</span></div>
+            <div class="check-item"><div class="chk"></div><span>Post 2 scheduled: Apr 10, 7:30 AM</span></div>
+            <div class="check-item"><div class="chk"></div><span>Post 3 scheduled: Apr 14, 8:30 AM</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="hub-footer">
+    <p class="mb-1"><strong style="color:#fff;">Save Energy Systems</strong> · April 2026 Campaign Package</p>
+    <p class="mb-0">
+      <a href="https://saveenergysystems.com" target="_blank" rel="noopener">saveenergysystems.com</a> ·
+      <a href="https://github.com/Save-Energy-Systems/newsletter" target="_blank" rel="noopener">GitHub Repo</a> ·
+      (617) 564-4800 · sales@saveenergysystems.com
+    </p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

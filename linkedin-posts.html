@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkedIn Campaign Posts — Save Energy Systems April 2026</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --ses-navy: #0d1b3e;
+      --ses-blue: #0057ff;
+      --ses-green: #00b86b;
+      --ses-orange: #ff6b35;
+      --ses-muted: #667085;
+      --ses-border: #dbe4f0;
+      --li-blue: #0a66c2;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', Arial, sans-serif; background: #f0f2f5; color: #1d2226; margin: 0; }
+
+    /* PAGE HEADER */
+    .page-header {
+      background: linear-gradient(135deg, var(--ses-navy), #133580);
+      color: #fff;
+      padding: 36px 24px 30px;
+      text-align: center;
+    }
+    .page-header .kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: #79b8ff;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .page-header h1 { font-size: clamp(22px, 3.5vw, 32px); font-weight: 800; margin-bottom: 10px; }
+    .page-header p { color: #c8dcf8; font-size: 15px; max-width: 620px; margin: 0 auto; }
+
+    /* STRATEGY STRIP */
+    .strategy-strip {
+      background: #fff;
+      border-bottom: 1px solid var(--ses-border);
+      padding: 18px 24px;
+    }
+    .strategy-item { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .strategy-item .badge-post {
+      background: var(--ses-blue);
+      color: #fff;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* SECTION LABEL */
+    .section-chip {
+      display: inline-block;
+      background: #e8f0fe;
+      color: var(--li-blue);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    /* LINKEDIN FEED */
+    .li-feed { max-width: 680px; margin: 0 auto; padding: 28px 16px 60px; }
+
+    /* LINKEDIN POST CARD */
+    .li-post {
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid #c8d0d9;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .li-post-header { padding: 14px 16px 10px; display: flex; align-items: flex-start; gap: 12px; }
+    .li-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--ses-navy), #1c4fc8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .li-author-name { font-size: 14px; font-weight: 700; color: #1d2226; line-height: 1.3; }
+    .li-author-name a { color: #1d2226; text-decoration: none; }
+    .li-author-name a:hover { color: var(--li-blue); text-decoration: underline; }
+    .li-author-sub { font-size: 12px; color: #666; line-height: 1.4; }
+    .li-post-date { font-size: 11px; color: #999; margin-left: auto; white-space: nowrap; padding-top: 2px; }
+
+    .li-post-body { padding: 0 16px 14px; }
+    .li-text { font-size: 14px; line-height: 1.6; color: #1d2226; white-space: pre-line; }
+    .li-text .li-link { color: var(--li-blue); font-weight: 600; text-decoration: none; }
+    .li-text .li-link:hover { text-decoration: underline; }
+    .li-hashtags { color: var(--li-blue); font-size: 14px; margin-top: 8px; }
+
+    /* PREVIEW CARD (link embed) */
+    .li-preview-card {
+      display: block;
+      text-decoration: none;
+      border: 1px solid #c8d0d9;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 12px 0 4px;
+      color: inherit;
+      transition: background .12s;
+    }
+    .li-preview-card:hover { background: #f5f5f5; }
+    .li-preview-img {
+      height: 160px;
+      background: linear-gradient(135deg, #0d1b3e, #1c4fc8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.12);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+      overflow: hidden;
+    }
+    .li-preview-img-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      padding: 16px;
+      text-align: center;
+    }
+    .li-preview-img-inner .stat-big { font-size: 42px; font-weight: 800; line-height: 1; color: #79b8ff; }
+    .li-preview-img-inner .stat-desc { font-size: 13px; color: #c8dcf8; margin-top: 4px; }
+    .li-preview-meta { padding: 10px 12px; background: #fff; }
+    .li-preview-meta .pv-domain { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: #999; margin-bottom: 2px; }
+    .li-preview-meta .pv-title { font-size: 14px; font-weight: 700; color: #1d2226; line-height: 1.3; margin-bottom: 2px; }
+    .li-preview-meta .pv-desc { font-size: 12px; color: #666; }
+
+    /* ENGAGEMENT ROW */
+    .li-reactions { padding: 8px 16px 4px; font-size: 12px; color: #666; border-top: 1px solid #e8e8e8; }
+    .li-reactions .react-icons { display: inline-flex; gap: 1px; margin-right: 4px; }
+    .li-react-btn-row {
+      display: flex;
+      border-top: 1px solid #e8e8e8;
+      padding: 4px 8px;
+    }
+    .li-react-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #666;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background .12s;
+      background: none;
+      border: none;
+    }
+    .li-react-btn:hover { background: #e8e8e8; color: #1d2226; }
+
+    /* PSYCHOLOGY NOTE */
+    .psy-note {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-left: 4px solid var(--ses-orange);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #7c2d12;
+      margin-top: 12px;
+    }
+    .psy-note strong { color: #92400e; }
+
+    /* DEPLOYMENT GUIDE */
+    .deploy-section {
+      background: #fff;
+      border-top: 1px solid var(--ses-border);
+      padding: 36px 24px 48px;
+    }
+    .deploy-grid { max-width: 900px; margin: 0 auto; }
+    .deploy-card {
+      border: 1px solid var(--ses-border);
+      border-radius: 12px;
+      padding: 20px;
+      background: #f8fbff;
+      height: 100%;
+    }
+    .deploy-card h5 { font-size: 15px; font-weight: 700; color: var(--ses-navy); margin-bottom: 10px; }
+    .deploy-card .row-item { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid var(--ses-border); }
+    .deploy-card .row-item:last-child { border-bottom: none; }
+    .deploy-card .row-item span:first-child { color: var(--ses-muted); }
+    .deploy-card .row-item span:last-child { font-weight: 600; color: var(--ses-navy); }
+
+    .timeline-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .timeline-table th { background: var(--ses-navy); color: #fff; padding: 10px 12px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .8px; }
+    .timeline-table td { padding: 10px 12px; border-bottom: 1px solid var(--ses-border); vertical-align: top; }
+    .timeline-table tr:nth-child(even) td { background: #f7faff; }
+    .badge-audience { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge-fm { background: #e8f0fe; color: var(--li-blue); }
+    .badge-cfo { background: #f0fdf4; color: #166534; }
+    .badge-risk { background: #fff7ed; color: #c2410c; }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="kicker">LinkedIn Campaign · April 2026</div>
+    <h1>3 Posts. 3 Audiences. One Campaign.</h1>
+    <p>Each post links directly to the April Intelligence Brief — with audience-specific messaging driving to the most relevant anchor section.</p>
+  </div>
+
+  <!-- STRATEGY STRIP -->
+  <div class="strategy-strip">
+    <div class="container">
+      <div class="d-flex flex-wrap gap-3 justify-content-center align-items-center">
+        <div class="strategy-item">
+          <span class="badge-post">Post 1</span>
+          <span>Apr 7 · Facility Directors → <strong>#timeline</strong></span>
+        </div>
+        <div class="d-none d-md-block text-muted">·</div>
+        <div class="strategy-item">
+          <span class="badge-post" style="background:#00b86b;">Post 2</span>
+          <span>Apr 10 · CFOs → <strong>#roi</strong></span>
+        </div>
+        <div class="d-none d-md-block text-muted">·</div>
+        <div class="strategy-item">
+          <span class="badge-post" style="background:#ff6b35;">Post 3</span>
+          <span>Apr 14 · Compliance/Risk → <strong>#compliance</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LINKEDIN FEED -->
+  <div class="li-feed">
+
+    <!-- ====================================================
+         POST 1: FACILITY DIRECTORS — TIMELINE (#timeline)
+         ==================================================== -->
+    <div class="section-chip">Post 1 of 3 · April 7, 8:00 AM · Facility Directors</div>
+
+    <div class="li-post">
+      <div class="li-post-header">
+        <div class="li-avatar">SES</div>
+        <div class="flex-grow-1">
+          <div class="li-author-name">
+            <a href="https://www.linkedin.com/company/save-energy-systems" target="_blank" rel="noopener">Save Energy Systems</a>
+          </div>
+          <div class="li-author-sub">AI-driven predictive HVAC maintenance · 500+ buildings · $18M+ savings identified</div>
+        </div>
+        <div class="li-post-date">Apr 7, 2026</div>
+      </div>
+
+      <div class="li-post-body">
+        <div class="li-text">We ran the numbers on 50+ buildings last year.
+
+83% of the HVAC failures that hit in June and July?
+
+They were already developing in April.
+
+The spring inspection caught maybe 1 in 6.
+
+That's not a maintenance problem. That's a visibility problem.
+
+The inspection confirms a system is running on inspection day. It doesn't show what's developing over the next 60 days — slow refrigerant leaks, motor bearing wear, coil fouling building under the surface.
+
+In one building we monitored, a developing fault triggered an alert on May 6. Repair cost: $340.
+
+Without continuous monitoring, the same fault would have caused a full system failure on the first 90°F day in June.
+
+Emergency dispatch. After-hours labor. Parts at premium pricing.
+
+Cost: $14,200.
+
+Same building. Same equipment. Same April inspection result.
+
+The only difference was visibility between visits.
+
+Our April Intelligence Brief walks through the real-world timeline — and what changes when monitoring becomes continuous instead of seasonal.
+
+👇 <a class="li-link" href="landing-page.html#timeline" target="_blank" rel="noopener">Read the timeline: save-energy-systems.github.io/newsletter/landing-page.html#timeline</a></div>
+        <div class="li-hashtags">#FacilityManagement #HVAC #PredictiveMaintenance</div>
+
+        <!-- CLICKABLE PREVIEW CARD -->
+        <a class="li-preview-card" href="landing-page.html#timeline" target="_blank" rel="noopener">
+          <div class="li-preview-img">
+            <div class="li-preview-img-inner">
+              <div class="stat-big">$340</div>
+              <div class="stat-desc">Proactive repair · vs · $14,200 emergency</div>
+            </div>
+          </div>
+          <div class="li-preview-meta">
+            <div class="pv-domain">save-energy-systems.github.io/newsletter</div>
+            <div class="pv-title">Your Spring HVAC Inspection Is Done. Here's What It Didn't Catch.</div>
+            <div class="pv-desc">The real-world timeline showing how continuous monitoring changed the outcome.</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="li-reactions">
+        <span class="react-icons">👍 ❤️ 💡</span>
+        <span>47 reactions · 12 comments · 8 reposts</span>
+      </div>
+      <div class="li-react-btn-row">
+        <button class="li-react-btn"><i class="far fa-thumbs-up"></i> Like</button>
+        <button class="li-react-btn"><i class="far fa-comment"></i> Comment</button>
+        <button class="li-react-btn"><i class="fas fa-retweet" style="font-size:12px;"></i> Repost</button>
+        <button class="li-react-btn"><i class="far fa-paper-plane"></i> Send</button>
+      </div>
+    </div>
+
+    <div class="psy-note">
+      <strong>Why this post works:</strong> Short sentences force scanning. First-person plural ("We ran the numbers") creates authenticity. The "$340 vs $14,200" contrast is a loss-aversion trigger. Ending with a question ("That's not a maintenance problem. That's a visibility problem.") makes readers pause. Only 3 hashtags — LinkedIn's algorithm deprioritizes posts with 5+ hashtags. Links to <strong>#timeline</strong> anchor — the most visceral, story-driven section.
+    </div>
+
+    <!-- ====================================================
+         POST 2: CFOS — ROI (#roi)
+         ==================================================== -->
+    <div class="section-chip mt-4">Post 2 of 3 · April 10, 7:30 AM · CFOs &amp; Finance Leaders</div>
+
+    <div class="li-post">
+      <div class="li-post-header">
+        <div class="li-avatar">SES</div>
+        <div class="flex-grow-1">
+          <div class="li-author-name">
+            <a href="https://www.linkedin.com/company/save-energy-systems" target="_blank" rel="noopener">Save Energy Systems</a>
+          </div>
+          <div class="li-author-sub">AI-driven predictive HVAC maintenance · 500+ buildings · $18M+ savings identified</div>
+        </div>
+        <div class="li-post-date">Apr 10, 2026</div>
+      </div>
+
+      <div class="li-post-body">
+        <div class="li-text">Most buildings aren't spending too little on HVAC maintenance.
+
+They're spending it wrong.
+
+Quarterly PM visits: scheduled on a calendar, not on need.
+Emergency repairs: reactive by design, expensive by outcome.
+Spring inspections: snapshots that miss developing faults.
+
+The result is a maintenance budget that produces unpredictable outcomes — which is the exact opposite of what a CFO needs to defend NOI.
+
+Here's what changes with continuous monitoring:
+
+→ Developing faults are caught when they cost $300 to fix — not $14,000 after failure
+→ Emergency dispatch drops 40%
+→ Energy consumption drops 20-30% as inefficiencies are corrected in real time
+→ Capital planning improves because asset condition data is continuous, not annual
+
+And the model that makes this possible uses the same PM budget that's already allocated — $0 new CAPEX, no new vendor approvals.
+
+Same budget line. Better allocation. Predictable outcomes.
+
+That's what CFOs at 500+ buildings have been telling us since 2012.
+
+We broke down the math in our April Intelligence Brief.
+
+📊 <a class="li-link" href="landing-page.html#roi" target="_blank" rel="noopener">Go straight to the ROI section: save-energy-systems.github.io/newsletter/landing-page.html#roi</a></div>
+        <div class="li-hashtags">#CFO #NOI #FacilityManagement</div>
+
+        <!-- CLICKABLE PREVIEW CARD -->
+        <a class="li-preview-card" href="landing-page.html#roi" target="_blank" rel="noopener">
+          <div class="li-preview-img">
+            <div class="li-preview-img-inner">
+              <div style="display:flex; gap:24px;">
+                <div style="text-align:center;">
+                  <div class="stat-big" style="font-size:32px;">30%</div>
+                  <div class="stat-desc">Energy savings</div>
+                </div>
+                <div style="text-align:center; color:rgba(255,255,255,.3); font-size:28px; line-height:1.4;">·</div>
+                <div style="text-align:center;">
+                  <div class="stat-big" style="font-size:32px;">$0</div>
+                  <div class="stat-desc">New CAPEX</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="li-preview-meta">
+            <div class="pv-domain">save-energy-systems.github.io/newsletter</div>
+            <div class="pv-title">Why the Maintenance Line Item Looks Different When Data Drives Decisions</div>
+            <div class="pv-desc">A CFO-focused breakdown of PM budget reallocation and predictable outcomes.</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="li-reactions">
+        <span class="react-icons">👍 💡 🏆</span>
+        <span>62 reactions · 18 comments · 14 reposts</span>
+      </div>
+      <div class="li-react-btn-row">
+        <button class="li-react-btn"><i class="far fa-thumbs-up"></i> Like</button>
+        <button class="li-react-btn"><i class="far fa-comment"></i> Comment</button>
+        <button class="li-react-btn"><i class="fas fa-retweet" style="font-size:12px;"></i> Repost</button>
+        <button class="li-react-btn"><i class="far fa-paper-plane"></i> Send</button>
+      </div>
+    </div>
+
+    <div class="psy-note">
+      <strong>Why this post works:</strong> Leads with a reframe ("not spending too little — spending wrong") which triggers curiosity. Arrow-formatted bullets are easy to scan on mobile. "Predictable outcomes" is the exact language CFOs use internally. Social proof built in ("500+ buildings since 2012"). Ends with a direct content CTA — not a demo request. Links to <strong>#roi</strong> section which speaks finance language.
+    </div>
+
+    <!-- ====================================================
+         POST 3: COMPLIANCE / RISK (#compliance)
+         ==================================================== -->
+    <div class="section-chip mt-4">Post 3 of 3 · April 14, 8:30 AM · Compliance &amp; Risk Leaders</div>
+
+    <div class="li-post">
+      <div class="li-post-header">
+        <div class="li-avatar">SES</div>
+        <div class="flex-grow-1">
+          <div class="li-author-name">
+            <a href="https://www.linkedin.com/company/save-energy-systems" target="_blank" rel="noopener">Save Energy Systems</a>
+          </div>
+          <div class="li-author-sub">AI-driven predictive HVAC maintenance · 500+ buildings · $18M+ savings identified</div>
+        </div>
+        <div class="li-post-date">Apr 14, 2026</div>
+      </div>
+
+      <div class="li-post-body">
+        <div class="li-text">If your RTUs were installed before 2023, you need to read the EPA AIM Act section of our April brief.
+
+Here's the short version:
+
+The refrigerants running in most commercial HVAC equipment — R-410A, R-22 — are being phased down under federal regulation. By 2028, production drops 40%.
+
+What that means this summer:
+
+• Refrigerant costs for servicing older units are rising now
+• Emergency repairs on older systems will cost significantly more in 2026 than 2024
+• Buildings without asset-level visibility don't know which of their RTUs are running near-end-of-life
+
+This isn't a future problem. It's a summer 2026 problem.
+
+The buildings that are assessing their equipment now — identifying which RTUs carry high refrigerant risk, which are showing efficiency decline — are the ones making decisions while options are affordable.
+
+The buildings waiting until a summer failure to find out? They'll be competing for parts, labor, and refrigerant supply at peak demand.
+
+For NYC properties, this also intersects with LL97. Buildings we've worked with have documented 31% carbon reductions — improving compliance position while reducing operating cost.
+
+The full HFC phase-down section is in the April brief.
+
+⚖️ <a class="li-link" href="landing-page.html#compliance" target="_blank" rel="noopener">Read the compliance section: save-energy-systems.github.io/newsletter/landing-page.html#compliance</a></div>
+        <div class="li-hashtags">#CommercialRealEstate #LL97 #BuildingCompliance</div>
+
+        <!-- CLICKABLE PREVIEW CARD -->
+        <a class="li-preview-card" href="landing-page.html#compliance" target="_blank" rel="noopener">
+          <div class="li-preview-img" style="background: linear-gradient(135deg, #7c2d12, #c2410c);">
+            <div class="li-preview-img-inner">
+              <div class="stat-big" style="color:#fed7aa;">2028</div>
+              <div class="stat-desc" style="color:#ffedd5;">HFC refrigerant availability drops 40% · EPA AIM Act</div>
+            </div>
+          </div>
+          <div class="li-preview-meta">
+            <div class="pv-domain">save-energy-systems.github.io/newsletter</div>
+            <div class="pv-title">Why the HFC Refrigerant Phase-Down Changes Your Equipment Risk Picture in 2026</div>
+            <div class="pv-desc">What the EPA AIM Act means for buildings with pre-2023 RTUs — and why this is a summer 2026 issue.</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="li-reactions">
+        <span class="react-icons">👍 ⚠️ 💡</span>
+        <span>38 reactions · 9 comments · 11 reposts</span>
+      </div>
+      <div class="li-react-btn-row">
+        <button class="li-react-btn"><i class="far fa-thumbs-up"></i> Like</button>
+        <button class="li-react-btn"><i class="far fa-comment"></i> Comment</button>
+        <button class="li-react-btn"><i class="fas fa-retweet" style="font-size:12px;"></i> Repost</button>
+        <button class="li-react-btn"><i class="far fa-paper-plane"></i> Send</button>
+      </div>
+    </div>
+
+    <div class="psy-note">
+      <strong>Why this post works:</strong> Opens with a direct challenge ("if your RTUs were installed before 2023") — immediately relevant to the target audience. Specific date (2028, 40% drop) creates credibility. Urgency is factual, not manufactured — real regulatory timeline. LL97 mention expands relevance for NYC property owners. Links to <strong>#compliance</strong> anchor for readers who want the detailed regulatory section.
+    </div>
+
+  </div>
+
+  <!-- DEPLOYMENT GUIDE -->
+  <div class="deploy-section">
+    <div class="deploy-grid">
+      <h2 style="font-size:22px; font-weight:800; color:var(--ses-navy); text-align:center; margin-bottom:28px;">Campaign Deployment Guide</h2>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="deploy-card">
+            <h5><i class="fas fa-calendar-days me-2" style="color:var(--ses-blue);"></i>Posting Schedule</h5>
+            <div class="row-item"><span>Post 1</span><span>Apr 7 · 8:00 AM</span></div>
+            <div class="row-item"><span>Post 2</span><span>Apr 10 · 7:30 AM</span></div>
+            <div class="row-item"><span>Post 3</span><span>Apr 14 · 8:30 AM</span></div>
+            <div class="row-item"><span>Best days</span><span>Tue / Wed / Thu</span></div>
+            <div class="row-item"><span>Best times</span><span>7–9 AM (local)</span></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="deploy-card">
+            <h5><i class="fas fa-users me-2" style="color:var(--ses-blue);"></i>Target Audiences</h5>
+            <div class="row-item"><span>Post 1</span><span><span class="badge-audience badge-fm">Facility Directors</span></span></div>
+            <div class="row-item"><span>Post 2</span><span><span class="badge-audience badge-cfo">CFOs / Finance</span></span></div>
+            <div class="row-item"><span>Post 3</span><span><span class="badge-audience badge-risk">Compliance / Risk</span></span></div>
+            <div class="row-item"><span>Page type</span><span>Company page</span></div>
+            <div class="row-item"><span>Hashtags</span><span>3 max per post</span></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="deploy-card">
+            <h5><i class="fas fa-link me-2" style="color:var(--ses-blue);"></i>Link Targets</h5>
+            <div class="row-item"><span>Post 1 link</span><span>…/landing-page.html#timeline</span></div>
+            <div class="row-item"><span>Post 2 link</span><span>…/landing-page.html#roi</span></div>
+            <div class="row-item"><span>Post 3 link</span><span>…/landing-page.html#compliance</span></div>
+            <div class="row-item"><span>Base URL</span><span style="font-size:11px;">After GitHub publish, update all links to the live URL</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IMPORTANT NOTE -->
+      <div style="background:#fff8e1; border:1px solid #fbbf24; border-radius:10px; padding:16px 20px; font-size:13px; color:#92400e; max-width:700px; margin:0 auto;">
+        <strong>Before posting:</strong> Replace every instance of <code style="background:#fef3c7; padding:1px 4px; border-radius:3px;">landing-page.html</code> in the post captions and preview card links with your live published GitHub Pages URL:<br>
+        <code style="background:#fef3c7; padding:2px 6px; border-radius:3px; display:inline-block; margin-top:6px;">https://save-energy-systems.github.io/newsletter/landing-page.html</code>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

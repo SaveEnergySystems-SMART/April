@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email 1: Trade Show Thank You — Save Energy Systems</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ses-navy: #0d1b3e;
+      --ses-blue: #0057ff;
+      --ses-muted: #667085;
+      --ses-border: #dbe4f0;
+    }
+    body { font-family: 'Inter', Arial, sans-serif; background: #f4f6fa; color: #243044; margin: 0; }
+
+    /* PRESENTATION WRAPPER — remove before deploying to Mailchimp */
+    .preview-bar {
+      background: #fff8e1;
+      border-bottom: 2px solid #fbbf24;
+      padding: 10px 20px;
+      font-size: 13px;
+      color: #92400e;
+      text-align: center;
+    }
+    .preview-bar strong { color: #7c2d12; }
+
+    /* EMAIL CHROME */
+    .email-chrome {
+      max-width: 640px;
+      margin: 32px auto;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(16,24,40,.10);
+    }
+
+    /* PREHEADER */
+    .preheader {
+      background: #0a1530;
+      color: #8baddc;
+      font-size: 12px;
+      text-align: center;
+      padding: 10px 16px;
+      letter-spacing: .3px;
+    }
+
+    /* HEADER */
+    .email-header {
+      background: var(--ses-navy);
+      padding: 28px 32px 24px;
+      text-align: center;
+    }
+    .email-logo {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: .8px;
+    }
+    .email-logo span { color: #79b8ff; }
+
+    /* BODY */
+    .email-body { padding: 36px 40px; }
+    @media (max-width: 520px) { .email-body { padding: 24px 20px; } }
+
+    .greeting { font-size: 20px; font-weight: 700; color: var(--ses-navy); margin-bottom: 18px; }
+
+    p { font-size: 15px; line-height: 1.65; color: #344054; margin-bottom: 16px; }
+
+    .case-card {
+      background: #f7faff;
+      border: 1px solid var(--ses-border);
+      border-left: 4px solid var(--ses-blue);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 22px 0;
+    }
+    .case-card .case-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: var(--ses-blue);
+      margin-bottom: 8px;
+    }
+    .case-card h3 { font-size: 15px; font-weight: 700; color: var(--ses-navy); margin-bottom: 10px; }
+    .case-stats {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .case-stat { text-align: center; }
+    .case-stat .num { font-size: 22px; font-weight: 800; color: var(--ses-blue); line-height: 1; }
+    .case-stat .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--ses-muted); font-weight: 700; }
+
+    .cta-button {
+      display: block;
+      text-align: center;
+      background: var(--ses-blue);
+      color: #fff !important;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      margin: 24px 0;
+      transition: opacity .15s;
+    }
+    .cta-button:hover { opacity: .88; }
+
+    .soft-link {
+      text-align: center;
+      font-size: 14px;
+      color: var(--ses-muted);
+      margin-top: 8px;
+    }
+    .soft-link a { color: var(--ses-blue); text-decoration: none; font-weight: 600; }
+
+    .email-footer {
+      border-top: 1px solid var(--ses-border);
+      padding: 20px 40px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--ses-muted);
+      background: #f8fbff;
+    }
+    .email-footer a { color: var(--ses-blue); text-decoration: none; }
+
+    /* MAILCHIMP FIELDS NOTE */
+    .mc-note {
+      background: #fffbeb;
+      border: 1px dashed #d97706;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 12px;
+      color: #92400e;
+      margin-top: 16px;
+    }
+    .mc-note code { background: #fef3c7; padding: 1px 4px; border-radius: 3px; font-size: 11px; }
+  </style>
+</head>
+<body>
+
+  <!-- REMOVE THIS BAR BEFORE ADDING TO MAILCHIMP -->
+  <div class="preview-bar">
+    <strong>⚠️ PRESENTATION PREVIEW ONLY</strong> — Remove this yellow bar and the Mailchimp notes before uploading to Mailchimp.
+    Subject line options are shown below the email.
+  </div>
+
+  <!-- SUBJECT LINE OPTIONS (for Mailchimp A/B test) -->
+  <div class="container" style="max-width:640px; margin:0 auto; padding:16px 20px 0;">
+    <div style="background:#fff; border:1px solid #dbe4f0; border-radius:12px; padding:16px 20px; font-size:13px; margin-bottom:8px;">
+      <strong style="color:#0d1b3e;">Subject Line A (Facility Directors):</strong><br>
+      <em>"Great meeting you at [NFMT / NY Build] — here's the case study we mentioned"</em>
+    </div>
+    <div style="background:#fff; border:1px solid #dbe4f0; border-radius:12px; padding:16px 20px; font-size:13px; margin-bottom:24px;">
+      <strong style="color:#0d1b3e;">Subject Line B (CFOs):</strong><br>
+      <em>"Quick follow-up from Save Energy Systems — [NFMT / NY Build]"</em><br>
+      <div style="margin-top:6px; color:#667085;"><strong>Preview text (both):</strong> "The 180K sq ft case study — 31% carbon reduction, 44% fewer emergency calls, ROI positive Month 4."</div>
+    </div>
+  </div>
+
+  <!-- EMAIL -->
+  <div class="email-chrome">
+
+    <div class="preheader">
+      The 180K sq ft case study — 31% carbon reduction, 44% fewer emergency calls, ROI positive Month 4.
+    </div>
+
+    <div class="email-header">
+      <div class="email-logo">SAVE ENERGY <span>SYSTEMS</span></div>
+    </div>
+
+    <div class="email-body">
+      <div class="greeting">Hi *|FNAME|*,</div>
+
+      <p>It was great connecting with you at *|TRADE_SHOW|*. Appreciate you taking the time to stop by — there was a lot to cover in a short window, and I wanted to follow up properly.</p>
+
+      <p>As promised, here is the Manhattan commercial property case study we referenced. The building is 180,000 sq ft, mixed-use commercial, and had a standard quarterly PM contract before we came in.</p>
+
+      <div class="case-card">
+        <div class="case-label">Case Study — Manhattan Commercial Portfolio</div>
+        <h3>180,000 sq ft · Before: Quarterly PM + Reactive Emergency Dispatch</h3>
+        <div class="case-stats">
+          <div class="case-stat">
+            <div class="num">31%</div>
+            <div class="lbl">Carbon Reduction</div>
+          </div>
+          <div class="case-stat">
+            <div class="num">44%</div>
+            <div class="lbl">Fewer Emergency Calls</div>
+          </div>
+          <div class="case-stat">
+            <div class="num">Month 4</div>
+            <div class="lbl">ROI Positive</div>
+          </div>
+        </div>
+        <p style="font-size:13px; color:#475467; margin-top:14px; margin-bottom:0;">SmartPM Plus installed on 24 RTUs, $0 upfront. Three developing faults identified and repaired proactively in Q1, preventing an estimated $42,000 in emergency costs. LL97 carbon position improved materially.</p>
+      </div>
+
+      <p>If any of this is relevant to what you are managing — whether that is HVAC operating costs, budget predictability, or compliance — I am happy to answer questions or walk you through how the model works for your specific situation.</p>
+
+      <p>No pressure at all. If the timing is not right, that is fine too. Just wanted to make sure you had the information we discussed.</p>
+
+      <a href="mailto:sales@saveenergysystems.com?subject=Follow-up from *|TRADE_SHOW|*" class="cta-button">
+        Reply to This Email — Happy to Help
+      </a>
+
+      <div class="soft-link">
+        Or visit <a href="https://saveenergysystems.com/contact/" target="_blank" rel="noopener">saveenergysystems.com/contact</a> to schedule a 15-min call.
+      </div>
+
+      <p style="margin-top:24px;">Thanks again for your time at the show.</p>
+
+      <p style="margin-bottom: 4px;"><strong style="color:#0d1b3e;">Save Energy Systems Team</strong></p>
+      <p style="color:#667085; font-size:14px; margin:0;">(617) 564-4800 · <a href="mailto:sales@saveenergysystems.com" style="color:#0057ff;">sales@saveenergysystems.com</a></p>
+
+    </div>
+
+    <div class="email-footer">
+      <p class="mb-1">
+        <strong>Save Energy Systems</strong> · AI-driven predictive HVAC maintenance and energy optimization
+      </p>
+      <p class="mb-1">
+        <a href="https://saveenergysystems.com" target="_blank" rel="noopener">saveenergysystems.com</a> · (617) 564-4800
+      </p>
+      <p class="mb-0" style="font-size:11px;">
+        You received this because you attended *|TRADE_SHOW|*. 
+        <a href="*|UNSUB|*">Unsubscribe</a> · <a href="*|UPDATE_PROFILE|*">Update Preferences</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- MAILCHIMP SETUP NOTES -->
+  <div class="container" style="max-width:640px; margin:0 auto; padding:16px 20px 40px;">
+    <div class="mc-note">
+      <strong>Mailchimp Setup Notes (remove before upload):</strong><br>
+      • <code>*|FNAME|*</code> → Contact's first name merge field<br>
+      • <code>*|TRADE_SHOW|*</code> → Custom merge field: set to "NFMT 2026" or "New York Build 2026" per segment<br>
+      • <code>*|UNSUB|*</code> → Mailchimp auto-unsubscribe link<br>
+      • <code>*|UPDATE_PROFILE|*</code> → Mailchimp update preferences link<br>
+      • <strong>Send timing:</strong> Within 24–48 hours of trade show end · Tuesday–Wednesday, 7–9 AM preferred<br>
+      • <strong>Segments:</strong> Create separate sends for NFMT Booth Contacts and NY Build Booth Contacts
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
